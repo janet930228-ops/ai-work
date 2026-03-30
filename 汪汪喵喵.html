@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寵物樂園 - 寵物世界有你更好</title>
+    
+    <!-- 導入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide 圖示庫 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --brand-primary: #FF8E3C; /* 活力橘 */
+            --brand-secondary: #FFD803; /* 溫潤黃 */
+            --brand-accent: #D9376E; /* 亮點粉紅 */
+            --brand-bg: #FAEEE7; /* 溫暖米白背景 */
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--brand-bg);
+            color: #33272a;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* 現代圓角規範 */
+        .modern-rounded {
+            border-radius: 2rem;
+        }
+
+        .btn-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(255, 142, 60, 0.4);
+        }
+
+        /* 浮動動畫 */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* 背景裝飾 */
+        .blob-bg {
+            position: absolute;
+            z-index: -1;
+            filter: blur(60px);
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-orange-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-orange-500 p-2 rounded-xl text-white">
+                    <i data-lucide="paw-print"></i>
+                </div>
+                <span class="text-2xl font-bold text-orange-600 tracking-tight">寵物樂園</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#mission" class="hover:text-orange-500 transition-colors">品牌使命</a>
+                <a href="#services" class="hover:text-orange-500 transition-colors">精選服務</a>
+                <a href="#testimonials" class="hover:text-orange-500 transition-colors">家長好評</a>
+            </div>
+            <button class="bg-orange-500 text-white px-6 py-2 modern-rounded font-bold btn-hover">
+                立即預約
+            </button>
+        </div>
+    </nav>
+
+    <!-- 首屏區塊 Hero Section -->
+    <section class="relative pt-32 pb-20 px-6 overflow-hidden min-h-[90vh] flex items-center">
+        <!-- 裝飾性背景 -->
+        <div class="blob-bg bg-orange-200 w-96 h-96 rounded-full top-0 -left-20"></div>
+        <div class="blob-bg bg-yellow-200 w-[500px] h-[500px] rounded-full bottom-0 -right-20"></div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 text-center md:text-left">
+                <div class="inline-block px-4 py-2 bg-white modern-rounded text-orange-500 font-bold shadow-sm border border-orange-100">
+                    🐾 您的毛孩，我們的家人
+                </div>
+                <h1 class="text-5xl md:text-7xl leading-tight font-bold text-gray-900">
+                    寵物世界<br><span class="text-orange-500 italic">有你更好</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-lg mx-auto md:mx-0">
+                    我們開心你也開心，今天又是歡樂的一天。為您的摯愛提供最溫暖、專業的照護環境。
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start">
+                    <button class="bg-orange-500 text-white px-10 py-4 modern-rounded text-lg font-bold btn-hover shadow-lg">
+                        立即開始預約
+                    </button>
+                    <button class="bg-white text-gray-700 border-2 border-gray-100 px-10 py-4 modern-rounded text-lg font-bold btn-hover flex items-center justify-center space-x-2">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i>
+                        <span>觀看環境導覽</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <!-- SVG 動態效果：開心的狗狗 -->
+                <div class="floating relative z-10">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=800" 
+                         alt="Happy Smiling Golden Retriever" 
+                         class="modern-rounded shadow-2xl border-[12px] border-white w-full h-[500px] object-cover">
+                    
+                    <!-- 懸浮裝飾圖案 -->
+                    <div class="absolute -top-6 -right-6 bg-yellow-400 p-4 rounded-full shadow-lg">
+                        <i data-lucide="heart" class="text-white w-8 h-8 fill-current"></i>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-orange-400 p-6 rounded-3xl shadow-lg text-white">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-3xl font-bold italic">10k+</span>
+                            <span class="text-sm leading-tight opacity-90">毛孩家長<br>共同信任</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 裝飾性 SVG 形狀 -->
+                <svg class="absolute -z-10 -bottom-10 -right-10 w-64 h-64 text-yellow-200 fill-current opacity-50" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M44.7,-76.4C58.2,-69.2,69.8,-57.4,77.3,-43.7C84.8,-30,88.1,-15,86.5,-0.9C85,13.2,78.5,26.4,70.1,38.6C61.8,50.8,51.6,61.9,39.3,69.5C27,77.2,12.5,81.4,-1.8,84.5C-16,87.6,-32,89.6,-45.5,84.1C-59.1,78.6,-70.2,65.6,-77.6,51.1C-85,36.5,-88.7,20.5,-87.3,5.1C-85.8,-10.2,-79.1,-24.8,-70.3,-37.4C-61.4,-50,-50.3,-60.6,-37.8,-68.4C-25.3,-76.3,-11.5,-81.4,1.8,-84.5C15.1,-87.6,31.2,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌使命區塊 -->
+    <section id="mission" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center space-y-10">
+            <h2 class="text-4xl md:text-5xl font-bold">讓愛延續到每個角落</h2>
+            <p class="text-xl text-gray-600 leading-relaxed">
+                「寵物樂園」創立於 2014 年，我們堅信每一隻來到這裡的毛小孩，都值得擁有像家一樣的溫暖。我們不只是提供服務，更是用心傾聽每一對夥伴的需求，將專業醫療知識轉化為最熱忱的愛心行動。
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="p-4">
+                    <div class="text-4xl font-bold text-orange-500 mb-2">10+</div>
+                    <div class="text-gray-500">專業資歷</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl font-bold text-orange-500 mb-2">24h</div>
+                    <div class="text-gray-500">悉心照護</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl font-bold text-orange-500 mb-2">100%</div>
+                    <div class="text-gray-500">純淨環境</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl font-bold text-orange-500 mb-2">5★</div>
+                    <div class="text-gray-500">用戶評鑑</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精選服務展示區 -->
+    <section id="services" class="py-24 px-6 bg-[#FAEEE7]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <div class="space-y-4">
+                    <h2 class="text-4xl md:text-5xl font-bold">全方位的寵物呵護</h2>
+                    <p class="text-xl text-gray-600">從心出發，滿足他們生活的所有想像</p>
+                </div>
+                <button class="text-orange-600 font-bold flex items-center space-x-2 hover:underline">
+                    <span>查看所有服務項目</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 服務卡片 1 -->
+                <div class="bg-white p-8 modern-rounded shadow-sm hover:shadow-xl transition-all group">
+                    <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600 mb-6 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                        <i data-lucide="home" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">五星級住宿</h3>
+                    <p class="text-gray-600 mb-6">寬敞獨立空間、每日定時消毒，並有專業保姆陪玩陪睡。</p>
+                    <img src="https://images.unsplash.com/photo-1548191265-cc70d3d45ba1?auto=format&fit=crop&q=80&w=400" alt="Pet Hotel" class="w-full h-48 object-cover modern-rounded">
+                </div>
+
+                <!-- 服務卡片 2 -->
+                <div class="bg-white p-8 modern-rounded shadow-sm hover:shadow-xl transition-all group">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center text-yellow-600 mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                        <i data-lucide="scissors" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">創意造型美容</h3>
+                    <p class="text-gray-600 mb-6">專業美容師操刀，根據毛質與個性設計專屬您的潮流風格。</p>
+                    <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=400" alt="Pet Grooming" class="w-full h-48 object-cover modern-rounded">
+                </div>
+
+                <!-- 服務卡片 3 -->
+                <div class="bg-white p-8 modern-rounded shadow-sm hover:shadow-xl transition-all group">
+                    <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center text-pink-600 mb-6 group-hover:bg-pink-500 group-hover:text-white transition-colors">
+                        <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">社交行為訓練</h3>
+                    <p class="text-gray-600 mb-6">正面引導式教學，讓您的愛寵學會社交禮儀，自信快樂。</p>
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=400" alt="Pet Training" class="w-full h-48 object-cover modern-rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用戶信任感區塊 -->
+    <section id="testimonials" class="py-24 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=800" alt="Customer Love" class="modern-rounded shadow-2xl">
+                <div class="absolute -bottom-8 -right-8 bg-white p-6 modern-rounded shadow-xl max-w-xs">
+                    <div class="flex text-yellow-400 mb-2">
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    </div>
+                    <p class="italic text-gray-600">"自從來到寵物樂園，我家咪咪每天都好期待出門，這裡的保姆真的很有愛！"</p>
+                    <div class="mt-4 font-bold">— 台北 王小姐</div>
+                </div>
+            </div>
+            <div class="space-y-8">
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight text-gray-900">聽聽我們的夥伴們<br>怎麼說</h2>
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-orange-100 p-2 rounded-full text-orange-500">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xl">超過 5000+ 滿意家長</h4>
+                            <p class="text-gray-600">我們每週都會收到數以百計的感謝信與照片。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-orange-100 p-2 rounded-full text-orange-500">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xl">透明化的照護過程</h4>
+                            <p class="text-gray-600">APP 即時影像監視，隨時查看心愛寵物的動態。</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="bg-orange-500 text-white px-10 py-4 modern-rounded text-lg font-bold btn-hover">
+                    加入我們的大家庭
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 Footer -->
+    <footer class="bg-[#33272a] text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <!-- 品牌資訊 -->
+            <div class="space-y-6">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-orange-500 p-2 rounded-xl text-white">
+                        <i data-lucide="paw-print"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight">寵物樂園</span>
+                </div>
+                <p class="text-gray-400">專業、愛心、透明。我們用熱誠守護每一份跨物種的愛。</p>
+                <div class="flex space-x-4 text-gray-400">
+                    <a href="#" class="hover:text-orange-500 transition-colors"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="hover:text-orange-500 transition-colors"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="hover:text-orange-500 transition-colors"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+
+            <!-- 快速連結 -->
+            <div>
+                <h4 class="text-xl font-bold mb-6">快速連結</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition-colors">關於我們</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">服務收費</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">常見問題</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">聯絡我們</a></li>
+                </ul>
+            </div>
+
+            <!-- 地圖/位置 -->
+            <div class="md:col-span-2">
+                <h4 class="text-xl font-bold mb-6">來到樂園找我們</h4>
+                <div class="bg-gray-800 h-48 modern-rounded overflow-hidden relative mb-4">
+                    <!-- 模擬地圖視圖 -->
+                    <div class="absolute inset-0 flex items-center justify-center bg-gray-700">
+                        <div class="text-center">
+                            <i data-lucide="map-pin" class="w-10 h-10 text-orange-500 mx-auto mb-2"></i>
+                            <p class="text-sm">台北市松山區幸福街 88 號</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-400 flex items-center space-x-2">
+                    <i data-lucide="phone" class="w-4 h-4 text-orange-500"></i>
+                    <span>(02) 2345-6789</span>
+                </p>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-700 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2024 寵物樂園 Pet Paradise. All Rights Reserved. 服務熱心愛心業。
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 Lucide 圖示
+        lucide.createIcons();
+
+        // 簡單的滾動動畫觸發
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'translate-y-10', 'opacity-0');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
